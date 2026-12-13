@@ -10,6 +10,10 @@ import Base from '../layouts/Base.astro';
     </div>
   </section>
 
+  <section class="volunteer-photo-section" aria-hidden="false">
+    <img src="/images/photos/volunteers-kitchen.jpg" alt="Volunteers working in the Agape Cafe kitchen" class="volunteer-hero-photo" loading="lazy" />
+  </section>
+
   <section class="volunteer-roles">
     <div class="container">
       <h2 class="section-title">Ways to Help</h2>
@@ -74,6 +78,8 @@ import Base from '../layouts/Base.astro';
 </Base>
 
 <style>
+  .volunteer-photo-section { overflow: hidden; height: 320px; }
+  .volunteer-hero-photo { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block; }
   .page-hero { background: linear-gradient(135deg, var(--color-bg) 60%, #e8dfd4); padding: 4rem 0; border-bottom: 2px solid var(--color-sage); }
   .page-hero h1 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 1rem; }
   .lead { font-size: 1.2rem; color: #4a3028; max-width: 600px; }

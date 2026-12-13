@@ -39,6 +39,14 @@ import Base from '../layouts/Base.astro';
     </div>
   </section>
 
+  <!-- PHOTO STRIP -->
+  <section class="photo-strip" aria-label="Photos from Agape Cafe">
+    <img src="/images/photos/food-plates.jpg" alt="Hot breakfast plates ready to serve" loading="lazy" />
+    <img src="/images/photos/volunteers-dishwashing.jpg" alt="Volunteers washing dishes after breakfast" loading="lazy" />
+    <img src="/images/photos/food-casseroles.jpg" alt="Homemade breakfast casseroles fresh from the oven" loading="lazy" />
+    <img src="/images/photos/volunteers-hallway.jpg" alt="Volunteers gathering before service" loading="lazy" />
+  </section>
+
   <!-- PREVIEW CARDS -->
   <section class="preview-cards" aria-label="Get involved">
     <div class="container">
@@ -79,6 +87,9 @@ import Base from '../layouts/Base.astro';
   .detail-label { font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-gold); }
   .wednesday-welcome { font-size: 1.1rem; font-style: italic; color: rgba(255,253,248,0.85); }
   .preview-cards { background: var(--color-warm-white); }
+  .photo-strip { display: grid; grid-template-columns: repeat(4, 1fr); height: 220px; overflow: hidden; }
+  .photo-strip img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  @media (max-width: 600px) { .photo-strip { grid-template-columns: repeat(2, 1fr); height: 300px; } }
   .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
   .preview-card { background: var(--color-bg); border-radius: 8px; padding: 2.5rem 2rem; text-align: center; border: 1px solid rgba(92,61,46,0.1); box-shadow: 0 2px 12px rgba(92,61,46,0.07); }
   .card-icon { font-size: 2.5rem; margin-bottom: 1rem; }

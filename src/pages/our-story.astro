@@ -13,10 +13,7 @@ import Base from '../layouts/Base.astro';
   <!-- Origin Story -->
   <section class="story-section">
     <div class="container story-inner">
-      <!-- TODO: replace with actual photo -->
-      <div class="story-photo placeholder-photo" aria-label="Photo of Agape Cafe guests and volunteers (placeholder)">
-        <span>Photo Coming Soon</span>
-      </div>
+      <img src="/images/photos/volunteers-kitchen.jpg" alt="Volunteers working together in the Agape Cafe kitchen" class="story-photo" loading="lazy" />
       <div class="story-text">
         <h2>How It Began</h2>
         <!-- PLACEHOLDER: client to provide origin story copy ~200-300 words -->
@@ -34,8 +31,8 @@ import Base from '../layouts/Base.astro';
       <div class="story-cards">
         <div class="story-card">
           <div class="story-type">Volunteer Story</div>
-          <!-- TODO: replace with actual photo -->
-          <div class="story-portrait placeholder-portrait" aria-hidden="true"><span>Photo</span></div>
+          <!-- TODO: replace with actual photo when client provides portrait -->
+          <img src="/images/photos/volunteers-couple.jpg" alt="Agape Cafe volunteers" class="story-portrait" loading="lazy" />
           <blockquote>
             <!-- PLACEHOLDER: client to provide volunteer quote/story -->
             <p>"[ Volunteer story and quote to be provided by client ]"</p>
@@ -44,7 +41,7 @@ import Base from '../layouts/Base.astro';
         </div>
         <div class="story-card">
           <div class="story-type">Guest Story</div>
-          <div class="story-portrait placeholder-portrait" aria-hidden="true"><span>Photo</span></div>
+          <img src="/images/photos/volunteers-group.jpg" alt="Agape Cafe community" class="story-portrait" loading="lazy" />
           <blockquote>
             <!-- PLACEHOLDER: client to provide guest quote/story -->
             <p>"[ Guest story and quote to be provided by client ]"</p>
@@ -53,7 +50,7 @@ import Base from '../layouts/Base.astro';
         </div>
         <div class="story-card">
           <div class="story-type">Partner Story</div>
-          <div class="story-portrait placeholder-portrait" aria-hidden="true"><span>Photo</span></div>
+          <img src="/images/photos/recliners-concert.jpg" alt="The Recliners performing at an Agape Cafe fundraiser" class="story-portrait" loading="lazy" />
           <blockquote>
             <!-- PLACEHOLDER: client to provide partner quote/story -->
             <p>"[ Partner story and quote to be provided by client ]"</p>
@@ -100,19 +97,18 @@ import Base from '../layouts/Base.astro';
   .lead { font-size: 1.15rem; color: #4a3028; max-width: 650px; }
   .story-section { background: var(--color-warm-white); }
   .story-inner { display: flex; gap: 3rem; align-items: flex-start; flex-wrap: wrap; }
-  .story-photo { flex: 0 0 auto; }
-  .placeholder-photo {
+  .story-photo {
+    flex: 0 0 auto;
     width: clamp(240px, 35vw, 380px);
     height: 280px;
-    background: linear-gradient(135deg, #d4c0b0, #e8dfd4);
+    object-fit: cover;
     border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #7a5244;
-    font-style: italic;
-    font-size: 0.9rem;
-    border: 2px dashed rgba(92,61,46,0.2);
+  }
+  .story-portrait {
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 1rem;
   }
   .story-text { flex: 1 1 300px; }
   .story-text h2 { margin-bottom: 1rem; }
@@ -121,15 +117,6 @@ import Base from '../layouts/Base.astro';
   .story-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
   .story-card { background: var(--color-warm-white); border-radius: 8px; padding: 2rem; border: 1px solid rgba(92,61,46,0.1); }
   .story-type { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-sage); margin-bottom: 1rem; }
-  .placeholder-portrait {
-    width: 72px; height: 72px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #d4c0b0, #e8dfd4);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 0.7rem; color: #7a5244;
-    margin-bottom: 1rem;
-    border: 2px dashed rgba(92,61,46,0.2);
-  }
   blockquote { margin-bottom: 0.75rem; }
   blockquote p { font-style: italic; color: #4a3028; }
   cite { font-size: 0.85rem; color: var(--color-brown); font-weight: 700; }
