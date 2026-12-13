@@ -1,17 +1,29 @@
 ---
 import Base from '../layouts/Base.astro';
+const GIVEBUTTER_URL = "https://givebutter.com/website-donations-ppnw1j";
+const SIGNUP_URL = "https://www.signupgenius.com/findasignupresult?endpoint=https%3A%2F%2Fsugapi.signupgenius.com%2Fv1%2Fsearch%2FfindSignUp&formValue=agapebreakfast%40gmail.com&utm_medium=referral&utm_source=idealist";
+
+const partners = [
+  "HACAP", "Table to Table", "Food Access Network", "Cafe de Sol",
+  "North Dodge HyVee", "Old Brick", "U of I College of Nursing", "Johnson County Public Health",
+];
+const funders = [
+  "100+ Men/Women Who Care Hawkeye Chapter", "Southeast Iowa Women's",
+  "St. Mary's of the Visitation Iowa City", "St. Andrews Presbyterian Iowa City",
+  "First Presbyterian Iowa City", "City of Iowa City", "Community Foundation of Johnson County",
+];
 ---
-<Base title="Home" description="Agape Cafe serves free breakfast with dignity every Wednesday morning in Iowa City since 1993.">
+<Base title="Agape Cafe - Free Breakfast Every Wednesday in Iowa City" description="Agape Cafe serves free breakfast with dignity every Wednesday morning in Iowa City since 1993. Everyone is welcome.">
 
   <!-- HERO -->
-  <section class="hero" aria-label="Hero">
+  <section id="home" class="hero" aria-label="Hero">
     <div class="container hero-inner">
       <div class="hero-text">
         <h1>Breakfast served with dignity</h1>
         <p class="hero-sub">Every Wednesday morning in Iowa City since 1993.</p>
         <div class="hero-ctas">
-          <a href="/volunteer" class="btn btn-primary">Volunteer With Agape</a>
-          <a href="/donate" class="btn btn-secondary">Support a Breakfast</a>
+          <a href="#volunteer" class="btn btn-primary">Volunteer With Agape</a>
+          <a href="#donate" class="btn btn-secondary">Support a Breakfast</a>
         </div>
       </div>
       <div class="hero-logo" aria-hidden="true">
@@ -47,21 +59,202 @@ import Base from '../layouts/Base.astro';
     <img src="/images/photos/volunteers-hallway.jpg" alt="Volunteers gathering before service" loading="lazy" />
   </section>
 
-  <!-- PREVIEW CARDS -->
-  <section class="preview-cards" aria-label="Get involved">
+  <!-- VOLUNTEER -->
+  <section id="volunteer" class="volunteer-section" aria-label="Volunteer">
     <div class="container">
-      <div class="cards-grid">
-        <div class="preview-card volunteer-card">
-          <div class="card-icon" aria-hidden="true">&#128101;</div>
-          <h2>Volunteer</h2>
-          <p>Three hours can change a morning. Agape Cafe runs on the generosity of local volunteers who cook, serve, and connect every week.</p>
-          <a href="/volunteer" class="btn btn-primary">Get Involved</a>
+      <h2 class="section-title">Three hours can change a morning</h2>
+      <p class="section-lead">Agape Cafe thrives because volunteers show up each week to cook, serve, clean, and connect.</p>
+    </div>
+    <div class="volunteer-photo-wrap">
+      <img src="/images/photos/volunteers-kitchen.jpg" alt="Volunteers working in the Agape Cafe kitchen" loading="lazy" />
+    </div>
+    <div class="container">
+      <h3 class="subsection-title">Ways to Help</h3>
+      <p class="roles-intro">No experience required. Just bring a willing heart and a few hours on a Wednesday morning.</p>
+      <ul class="roles-grid" aria-label="Volunteer opportunities">
+        <li class="role-item">
+          <span class="role-icon" aria-hidden="true">&#128256;</span>
+          <strong>Kitchen Prep</strong>
+          <span>Chop, prep, and get the kitchen ready before service begins.</span>
+        </li>
+        <li class="role-item">
+          <span class="role-icon" aria-hidden="true">&#128293;</span>
+          <strong>Cooking</strong>
+          <span>Help prepare hot breakfast for dozens of guests.</span>
+        </li>
+        <li class="role-item">
+          <span class="role-icon" aria-hidden="true">&#129485;</span>
+          <strong>Waitstaff</strong>
+          <span>Serve guests with warmth and dignity at the table.</span>
+        </li>
+        <li class="role-item">
+          <span class="role-icon" aria-hidden="true">&#128688;</span>
+          <strong>Dishwashing</strong>
+          <span>Keep the kitchen moving by washing as we go.</span>
+        </li>
+        <li class="role-item">
+          <span class="role-icon" aria-hidden="true">&#127968;</span>
+          <strong>Setup</strong>
+          <span>Arrange tables, chairs, and supplies before doors open.</span>
+        </li>
+        <li class="role-item">
+          <span class="role-icon" aria-hidden="true">&#10024;</span>
+          <strong>Cleanup</strong>
+          <span>Help restore the space after breakfast wraps up.</span>
+        </li>
+      </ul>
+      <div class="signup-cta">
+        <a href={SIGNUP_URL} class="btn btn-primary" target="_blank" rel="noopener noreferrer">Volunteer With Agape</a>
+      </div>
+      <div class="training-cards">
+        <div class="training-card">
+          <h4>Civil Rights Training</h4>
+          <p>Required for all Agape Cafe volunteers. Covers guest rights and nondiscrimination standards under TEFAP.</p>
+          <a href="https://www.hacap.org/application/files/2817/6765/3640/FY_2026_Civil_Rights_Training_TEFAP.pdf" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">View Training (PDF)</a>
         </div>
-        <div class="preview-card donate-card">
-          <div class="card-icon" aria-hidden="true">&#10084;</div>
-          <h2>Donate</h2>
-          <p>Breakfast is free because neighbors show up. Your gift - no matter the size - helps put food on the table every Wednesday morning.</p>
-          <a href="/donate" class="btn btn-gold">Make a Gift</a>
+        <div class="training-card">
+          <h4>HACAP Food Safety Training</h4>
+          <p>Basic food safety overview provided through HACAP. Completed online at your own pace.</p>
+          <a href="https://www.hacap.org/partners" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Visit HACAP Partners</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DONATE -->
+  <section id="donate" class="donate-section" aria-label="Donate">
+    <div class="container">
+      <h2 class="section-title">Breakfast Is Free Because Neighbors Show Up</h2>
+      <p class="section-lead">Your gift helps put food on the table every Wednesday morning for anyone who walks through the door.</p>
+      <a href={GIVEBUTTER_URL} class="btn btn-gold" target="_blank" rel="noopener noreferrer">Donate Now</a>
+      <h3 class="subsection-title" style="margin-top:3rem;">Your Gift in Action</h3>
+      <p class="giving-intro">Every dollar goes directly toward feeding our neighbors with dignity.</p>
+      <div class="levels-grid">
+        <a href={GIVEBUTTER_URL} class="level-card" target="_blank" rel="noopener noreferrer">
+          <span class="level-amount">$15</span>
+          <span class="level-desc">Breakfast ingredients for 3 guests</span>
+        </a>
+        <a href={GIVEBUTTER_URL} class="level-card" target="_blank" rel="noopener noreferrer">
+          <span class="level-amount">$50</span>
+          <span class="level-desc">Bacon and eggs for one breakfast</span>
+        </a>
+        <a href={GIVEBUTTER_URL} class="level-card featured" target="_blank" rel="noopener noreferrer">
+          <span class="level-amount">$100</span>
+          <span class="level-desc">Support a full grocery run</span>
+        </a>
+        <a href={GIVEBUTTER_URL} class="level-card" target="_blank" rel="noopener noreferrer">
+          <span class="level-amount">$350</span>
+          <span class="level-desc">Help fund a Wednesday breakfast</span>
+        </a>
+      </div>
+    </div>
+    <div class="monthly-band">
+      <div class="container monthly-inner">
+        <div class="monthly-text">
+          <h3>Become a Breakfast Partner</h3>
+          <p>A monthly gift means we can plan ahead, buy in bulk, and make sure every Wednesday is fully staffed and stocked. Join our circle of consistent supporters.</p>
+          <a href={GIVEBUTTER_URL} class="btn btn-primary" target="_blank" rel="noopener noreferrer">Give Monthly</a>
+        </div>
+        <div class="monthly-visual" aria-hidden="true">
+          <div class="coffee-graphic">
+            <span>52</span>
+            <small>Wednesdays<br/>a year</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OUR STORY -->
+  <section id="our-story" class="story-section" aria-label="Our Story">
+    <div class="container story-hero-inner">
+      <img src="/images/photos/volunteers-kitchen.jpg" alt="Volunteers working together in the Agape Cafe kitchen" class="story-hero-photo" loading="lazy" />
+      <div class="story-text">
+        <h2 class="section-title">Thirty Years at the Table</h2>
+        <p>Since 1993, Agape Cafe has opened its doors every Wednesday morning to anyone who is hungry - no questions asked, no registration required.</p>
+        <p>Agape Cafe was founded with a simple belief: that every person deserves to start their morning with a warm meal and a welcoming community. What began as a small gathering at Old Brick has grown into a beloved Iowa City tradition.</p>
+        <p><em>[ Client to provide full origin story here ]</em></p>
+        <p>The name "Agape" comes from the Greek word for unconditional love - and that spirit guides every breakfast we serve.</p>
+      </div>
+    </div>
+    <div class="container">
+      <h3 class="subsection-title">Voices from the Table</h3>
+      <div class="story-cards">
+        <div class="story-card">
+          <div class="story-type">Volunteer Story</div>
+          <img src="/images/photos/volunteers-couple.jpg" alt="Agape Cafe volunteers" class="story-portrait" loading="lazy" />
+          <blockquote>
+            <p>"[ Volunteer story and quote to be provided by client ]"</p>
+          </blockquote>
+          <cite>Volunteer Name, Years with Agape</cite>
+        </div>
+        <div class="story-card">
+          <div class="story-type">Guest Story</div>
+          <img src="/images/photos/volunteers-group.jpg" alt="Agape Cafe community" class="story-portrait" loading="lazy" />
+          <blockquote>
+            <p>"[ Guest story and quote to be provided by client ]"</p>
+          </blockquote>
+          <cite>Guest Name</cite>
+        </div>
+        <div class="story-card">
+          <div class="story-type">Partner Story</div>
+          <img src="/images/photos/recliners-concert.jpg" alt="The Recliners performing at an Agape Cafe fundraiser" class="story-portrait" loading="lazy" />
+          <blockquote>
+            <p>"[ Partner story and quote to be provided by client ]"</p>
+          </blockquote>
+          <cite>Partner Name, Organization</cite>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMPACT & PARTNERS -->
+  <section id="impact" class="impact-section" aria-label="Impact and Partners">
+    <div class="container">
+      <h2 class="section-title">Built by Community, Sustained by Partners</h2>
+      <p class="section-lead">Agape Cafe is made possible by a network of organizations, congregations, and neighbors who believe in dignity at the table.</p>
+
+      <h3 class="subsection-title">Our Partners</h3>
+      <ul class="partners-grid" aria-label="Agape Cafe community partners">
+        {partners.map(p => (
+          <li class="partner-item">{p}</li>
+        ))}
+      </ul>
+
+      <h3 class="subsection-title" style="margin-top:3rem;">Our Funders</h3>
+      <p class="funders-intro">We are grateful for the financial support of these organizations and communities.</p>
+      <ul class="funders-list" aria-label="Agape Cafe funders">
+        {funders.map(f => (
+          <li class="funder-item">{f}</li>
+        ))}
+      </ul>
+
+      <h3 class="subsection-title" style="margin-top:3rem;">Agape in Action</h3>
+      <div class="videos-grid">
+        <div class="video-placeholder">
+          <div class="video-play" aria-hidden="true">&#9654;</div>
+          <p>Restaurant Style Service</p>
+        </div>
+        <div class="video-placeholder">
+          <div class="video-play" aria-hidden="true">&#9654;</div>
+          <p>Dignity &amp; Respect</p>
+        </div>
+        <div class="video-placeholder">
+          <div class="video-play" aria-hidden="true">&#9654;</div>
+          <p>Community Connection</p>
+        </div>
+      </div>
+      <!-- NOTE: Replace placeholder divs above with actual video embeds when YouTube/Vimeo URLs are available -->
+    </div>
+
+    <div class="year-end-band">
+      <div class="container">
+        <div class="year-end-inner">
+          <div class="year-end-badge" aria-hidden="true">&#128196;</div>
+          <h3>Year-End Report</h3>
+          <p class="year-end-label">Coming Soon</p>
+          <p>Our annual report highlighting the impact Agape Cafe had in the Iowa City community - guests served, volunteer hours contributed, and partnerships deepened - will be available here soon.</p>
+          <p><em>[ Full year-end report content to be added here ]</em></p>
         </div>
       </div>
     </div>
@@ -70,6 +263,7 @@ import Base from '../layouts/Base.astro';
 </Base>
 
 <style>
+  /* ── HERO ── */
   .hero { background: var(--color-bg); padding: 4rem 0; border-bottom: 1px solid rgba(92,61,46,0.12); }
   .hero-inner { display: flex; align-items: center; gap: 3rem; flex-wrap: wrap; }
   .hero-text { flex: 1 1 320px; }
@@ -78,7 +272,9 @@ import Base from '../layouts/Base.astro';
   .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
   .hero-logo { flex: 0 0 auto; }
   .hero-logo img { width: clamp(180px, 30vw, 320px); height: auto; opacity: 0.9; }
-  .wednesday-section { background: var(--color-brown); color: var(--color-warm-white); text-align: center; }
+
+  /* ── WEDNESDAY ── */
+  .wednesday-section { background: var(--color-brown); color: var(--color-warm-white); text-align: center; padding: 3rem 0; }
   .wednesday-inner { max-width: 700px; margin: 0 auto; }
   .wednesday-icon { font-size: 2.5rem; margin-bottom: 0.75rem; }
   .wednesday-section .section-title { color: var(--color-gold); }
@@ -86,13 +282,79 @@ import Base from '../layouts/Base.astro';
   .detail-item { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; }
   .detail-label { font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-gold); }
   .wednesday-welcome { font-size: 1.1rem; font-style: italic; color: rgba(255,253,248,0.85); }
-  .preview-cards { background: var(--color-warm-white); }
+
+  /* ── PHOTO STRIP ── */
   .photo-strip { display: grid; grid-template-columns: repeat(4, 1fr); height: 220px; overflow: hidden; }
   .photo-strip img { width: 100%; height: 100%; object-fit: cover; display: block; }
   @media (max-width: 600px) { .photo-strip { grid-template-columns: repeat(2, 1fr); height: 300px; } }
-  .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
-  .preview-card { background: var(--color-bg); border-radius: 8px; padding: 2.5rem 2rem; text-align: center; border: 1px solid rgba(92,61,46,0.1); box-shadow: 0 2px 12px rgba(92,61,46,0.07); }
-  .card-icon { font-size: 2.5rem; margin-bottom: 1rem; }
-  .preview-card h2 { margin-bottom: 0.75rem; }
-  .preview-card p { margin-bottom: 1.5rem; color: #4a3028; }
+
+  /* ── SHARED ── */
+  .section-title { font-size: clamp(1.6rem, 3vw, 2.25rem); margin-bottom: 1rem; }
+  .subsection-title { font-size: 1.25rem; margin-bottom: 1rem; color: var(--color-brown); font-family: var(--font-heading); }
+  .section-lead { font-size: 1.15rem; color: #4a3028; max-width: 650px; margin-bottom: 2rem; }
+
+  /* ── VOLUNTEER ── */
+  .volunteer-section { background: var(--color-warm-white); padding: 4rem 0 0; }
+  .volunteer-photo-wrap { overflow: hidden; height: 320px; margin: 2rem 0; }
+  .volunteer-photo-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block; }
+  .roles-intro { margin-bottom: 2rem; color: #4a3028; font-size: 1.05rem; }
+  .roles-grid { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; margin-bottom: 2.5rem; }
+  .role-item { background: var(--color-bg); border-radius: 8px; padding: 1.5rem; display: flex; flex-direction: column; gap: 0.4rem; border-left: 4px solid var(--color-sage); }
+  .role-icon { font-size: 1.75rem; }
+  .role-item strong { font-family: var(--font-heading); color: var(--color-brown); font-size: 1.05rem; }
+  .role-item span { font-size: 0.95rem; color: #4a3028; }
+  .signup-cta { text-align: center; margin: 1rem 0 2.5rem; }
+  .training-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; padding-bottom: 4rem; }
+  .training-card { background: var(--color-bg); border-radius: 8px; padding: 2rem; border: 1px solid rgba(92,61,46,0.1); }
+  .training-card h4 { margin-bottom: 0.75rem; font-size: 1.1rem; color: var(--color-brown); font-family: var(--font-heading); }
+  .training-card p { margin-bottom: 1.5rem; font-size: 0.95rem; color: #4a3028; }
+
+  /* ── DONATE ── */
+  .donate-section { background: var(--color-bg); padding: 4rem 0 0; }
+  .giving-intro { color: #4a3028; margin-bottom: 2rem; }
+  .levels-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem; margin-bottom: 1.5rem; }
+  .level-card { background: var(--color-warm-white); border-radius: 8px; padding: 2rem 1.5rem; text-align: center; border: 2px solid rgba(92,61,46,0.12); display: flex; flex-direction: column; gap: 0.5rem; text-decoration: none; transition: border-color 0.2s, box-shadow 0.2s, transform 0.1s; color: var(--color-text); }
+  .level-card:hover { border-color: var(--color-gold); box-shadow: 0 4px 16px rgba(212,168,67,0.2); transform: translateY(-2px); }
+  .level-card.featured { border-color: var(--color-gold); }
+  .level-amount { font-family: var(--font-heading); font-size: 2.25rem; color: var(--color-brown); font-weight: 700; }
+  .level-desc { font-size: 0.95rem; color: #4a3028; }
+  .monthly-band { background: var(--color-brown); color: var(--color-warm-white); margin-top: 3rem; padding: 3rem 0; }
+  .monthly-inner { display: flex; align-items: center; gap: 3rem; flex-wrap: wrap; }
+  .monthly-text { flex: 1 1 320px; }
+  .monthly-band h3 { color: var(--color-gold); margin-bottom: 1rem; font-size: 1.6rem; font-family: var(--font-heading); }
+  .monthly-band p { margin-bottom: 1.5rem; color: rgba(255,253,248,0.85); }
+  .monthly-visual { flex: 0 0 auto; }
+  .coffee-graphic { width: 140px; height: 140px; border-radius: 50%; background: var(--color-gold); display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--color-brown); }
+  .coffee-graphic span { font-family: var(--font-heading); font-size: 2.5rem; font-weight: 700; line-height: 1; }
+  .coffee-graphic small { font-size: 0.75rem; text-align: center; line-height: 1.3; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+
+  /* ── OUR STORY ── */
+  .story-section { background: var(--color-warm-white); padding: 4rem 0; }
+  .story-hero-inner { display: flex; gap: 3rem; align-items: flex-start; flex-wrap: wrap; margin-bottom: 3rem; }
+  .story-hero-photo { flex: 0 0 auto; width: clamp(240px, 35vw, 400px); height: 300px; object-fit: cover; border-radius: 8px; }
+  .story-text p { color: #4a3028; }
+  .story-text p + p { margin-top: 1rem; }
+  .story-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+  .story-card { background: var(--color-bg); border-radius: 8px; padding: 2rem; border: 1px solid rgba(92,61,46,0.1); }
+  .story-type { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-sage); margin-bottom: 1rem; }
+  .story-portrait { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; margin-bottom: 1rem; }
+  blockquote p { font-style: italic; color: #4a3028; }
+  cite { font-size: 0.85rem; color: var(--color-brown); font-weight: 700; }
+
+  /* ── IMPACT ── */
+  .impact-section { background: var(--color-bg); padding: 4rem 0 0; }
+  .partners-grid { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+  .partner-item { background: var(--color-warm-white); border-radius: 6px; padding: 1.25rem 1rem; text-align: center; font-weight: 700; font-size: 0.95rem; border: 1px solid rgba(92,61,46,0.1); color: var(--color-brown); border-left: 4px solid var(--color-sage); }
+  .funders-intro { color: #4a3028; margin-bottom: 1.5rem; }
+  .funders-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.75rem; }
+  .funder-item { background: var(--color-warm-white); padding: 1rem 1.25rem; border-radius: 6px; border-left: 4px solid var(--color-gold); font-size: 0.95rem; color: var(--color-text); }
+  .videos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+  .video-placeholder { background: #d8d0c8; border-radius: 8px; aspect-ratio: 16/9; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem; color: #5a4a3a; font-weight: 700; font-size: 0.95rem; border: 2px dashed rgba(92,61,46,0.3); }
+  .video-play { font-size: 2.5rem; opacity: 0.5; }
+  .year-end-band { background: var(--color-brown); color: var(--color-warm-white); margin-top: 3rem; padding: 4rem 0; }
+  .year-end-inner { max-width: 700px; margin: 0 auto; text-align: center; }
+  .year-end-badge { font-size: 3rem; margin-bottom: 1rem; }
+  .year-end-inner h3 { color: var(--color-gold); font-size: 2rem; margin-bottom: 0.5rem; font-family: var(--font-heading); }
+  .year-end-label { display: inline-block; background: var(--color-gold); color: var(--color-brown); font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; padding: 0.3rem 1rem; border-radius: 20px; margin-bottom: 1.5rem; }
+  .year-end-inner p { color: rgba(255,253,248,0.8); margin-bottom: 1rem; line-height: 1.7; }
 </style>
