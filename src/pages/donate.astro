@@ -1,0 +1,100 @@
+---
+import Base from '../layouts/Base.astro';
+const GIVEBUTTER_URL = "https://givebutter.com/website-donations-ppnw1j";
+---
+<Base title="Donate" description="Support Agape Cafe with a donation. Breakfast is free because neighbors show up.">
+
+  <section class="page-hero">
+    <div class="container">
+      <h1>Breakfast Is Free Because Neighbors Show Up</h1>
+      <p class="lead">Your gift helps put food on the table every Wednesday morning for anyone who walks through the door.</p>
+      <a href={GIVEBUTTER_URL} class="btn btn-gold" target="_blank" rel="noopener noreferrer">Donate Now</a>
+    </div>
+  </section>
+
+  <section class="giving-levels">
+    <div class="container">
+      <h2 class="section-title">Your Gift in Action</h2>
+      <p class="giving-intro">Every dollar goes directly toward feeding our neighbors with dignity.</p>
+      <div class="levels-grid">
+        <a href={GIVEBUTTER_URL} class="level-card" target="_blank" rel="noopener noreferrer" aria-label="Donate 15 dollars - Breakfast ingredients for 3 guests">
+          <span class="level-amount">$15</span>
+          <span class="level-desc">Breakfast ingredients for 3 guests</span>
+        </a>
+        <a href={GIVEBUTTER_URL} class="level-card" target="_blank" rel="noopener noreferrer" aria-label="Donate 50 dollars - Bacon and eggs for one breakfast">
+          <span class="level-amount">$50</span>
+          <span class="level-desc">Bacon and eggs for one breakfast</span>
+        </a>
+        <a href={GIVEBUTTER_URL} class="level-card featured" target="_blank" rel="noopener noreferrer" aria-label="Donate 100 dollars - Support a full grocery run">
+          <span class="level-amount">$100</span>
+          <span class="level-desc">Support a full grocery run</span>
+        </a>
+        <a href={GIVEBUTTER_URL} class="level-card" target="_blank" rel="noopener noreferrer" aria-label="Donate 350 dollars - Help fund a Wednesday breakfast">
+          <span class="level-amount">$350</span>
+          <span class="level-desc">Help fund a Wednesday breakfast</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="monthly-section">
+    <div class="container monthly-inner">
+      <div class="monthly-text">
+        <h2>Become a Breakfast Partner</h2>
+        <p>A monthly gift means we can plan ahead, buy in bulk, and make sure every Wednesday is fully staffed and stocked. Join our circle of consistent supporters.</p>
+        <a href={GIVEBUTTER_URL} class="btn btn-primary" target="_blank" rel="noopener noreferrer">Give Monthly</a>
+      </div>
+      <div class="monthly-visual" aria-hidden="true">
+        <div class="coffee-graphic">
+          <span>52</span>
+          <small>Wednesdays<br/>a year</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</Base>
+
+<style>
+  .page-hero { background: linear-gradient(135deg, var(--color-bg) 60%, #e8dfd4); padding: 4rem 0; border-bottom: 2px solid var(--color-gold); }
+  .page-hero h1 { font-size: clamp(1.75rem, 4vw, 2.75rem); margin-bottom: 1rem; }
+  .lead { font-size: 1.15rem; color: #4a3028; max-width: 600px; margin-bottom: 2rem; }
+  .giving-intro { color: #4a3028; margin-bottom: 2rem; }
+  .levels-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem; margin-bottom: 1.5rem; }
+  .level-card {
+    background: var(--color-warm-white);
+    border-radius: 8px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    border: 2px solid rgba(92,61,46,0.12);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    text-decoration: none;
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.1s;
+    color: var(--color-text);
+  }
+  .level-card:hover { border-color: var(--color-gold); box-shadow: 0 4px 16px rgba(212,168,67,0.2); transform: translateY(-2px); }
+  .level-card.featured { border-color: var(--color-gold); background: var(--color-bg); }
+  .level-amount { font-family: var(--font-heading); font-size: 2.25rem; color: var(--color-brown); font-weight: 700; }
+  .level-desc { font-size: 0.95rem; color: #4a3028; }
+  .monthly-section { background: var(--color-brown); color: var(--color-warm-white); }
+  .monthly-inner { display: flex; align-items: center; gap: 3rem; flex-wrap: wrap; }
+  .monthly-text { flex: 1 1 320px; }
+  .monthly-section h2 { color: var(--color-gold); margin-bottom: 1rem; }
+  .monthly-section p { margin-bottom: 1.5rem; color: rgba(255,253,248,0.85); }
+  .monthly-visual { flex: 0 0 auto; }
+  .coffee-graphic {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: var(--color-gold);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-brown);
+  }
+  .coffee-graphic span { font-family: var(--font-heading); font-size: 2.5rem; font-weight: 700; line-height: 1; }
+  .coffee-graphic small { font-size: 0.75rem; text-align: center; line-height: 1.3; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+</style>

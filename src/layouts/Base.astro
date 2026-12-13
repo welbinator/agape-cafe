@@ -1,0 +1,280 @@
+---
+import { announcements } from '../data/announcements.js';
+const { title = 'Agape Cafe', description = 'Free breakfast served with dignity in Iowa City since 1993.' } = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content={description} />
+  <title>{title} | Agape Cafe</title>
+  <link rel="icon" type="image/png" href="/images/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <style is:global>
+    :root {
+      --color-bg: #FBF7F0;
+      --color-warm-white: #FFFDF8;
+      --color-brown: #5C3D2E;
+      --color-sage: #8FAF8A;
+      --color-gold: #D4A843;
+      --color-text: #2C1810;
+      --color-brown-light: #7a5244;
+      --font-heading: 'Playfair Display', Georgia, serif;
+      --font-body: 'Lato', system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--color-bg);
+      color: var(--color-text);
+      font-family: var(--font-body);
+      font-weight: 400;
+      line-height: 1.65;
+    }
+    h1, h2, h3, h4 {
+      font-family: var(--font-heading);
+      color: var(--color-brown);
+      line-height: 1.25;
+    }
+    a { color: var(--color-brown); }
+    a:hover { color: var(--color-gold); }
+    img { max-width: 100%; height: auto; display: block; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 1.25rem; }
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.75rem;
+      border-radius: 4px;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, transform 0.1s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--color-brown);
+      color: var(--color-warm-white);
+      border: 2px solid var(--color-brown);
+    }
+    .btn-primary:hover { background: var(--color-brown-light); border-color: var(--color-brown-light); color: var(--color-warm-white); }
+    .btn-secondary {
+      background: transparent;
+      color: var(--color-brown);
+      border: 2px solid var(--color-brown);
+    }
+    .btn-secondary:hover { background: var(--color-brown); color: var(--color-warm-white); }
+    .btn-gold {
+      background: var(--color-gold);
+      color: var(--color-brown);
+      border: 2px solid var(--color-gold);
+    }
+    .btn-gold:hover { background: #c09230; border-color: #c09230; }
+    section { padding: 4rem 0; }
+    .section-title { font-size: clamp(1.75rem, 3vw, 2.5rem); margin-bottom: 1rem; }
+    :focus-visible { outline: 3px solid var(--color-gold); outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Announcement Ticker -->
+  {announcements.length > 0 && (
+    <div class="ticker-bar" aria-label="Announcements">
+      <div class="ticker-track">
+        <span class="ticker-content">
+          {announcements.map((msg, i) => (
+            <span class="ticker-item">{msg}{i < announcements.length - 1 ? ' \u00b7\u00b7\u00b7 ' : ''}</span>
+          ))}
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+          {announcements.map((msg, i) => (
+            <span class="ticker-item">{msg}{i < announcements.length - 1 ? ' \u00b7\u00b7\u00b7 ' : ''}</span>
+          ))}
+        </span>
+      </div>
+    </div>
+  )}
+
+  <!-- Nav -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="/" class="nav-logo" aria-label="Agape Cafe home">
+        <img src="/images/logo.png" alt="Agape Cafe logo" width="80" height="80" />
+      </a>
+      <button class="hamburger" id="hamburger" aria-controls="nav-menu" aria-expanded="false" aria-label="Open navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="nav-menu" aria-label="Main navigation">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/volunteer">Volunteer</a></li>
+          <li><a href="/donate">Donate</a></li>
+          <li><a href="/our-story">Our Story</a></li>
+          <li><a href="/impact">Impact &amp; Partners</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <slot />
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="/images/logo.png" alt="Agape Cafe" width="70" height="70" />
+        <p class="tagline">Serving Iowa City since 1993</p>
+      </div>
+      <div class="footer-contact">
+        <h3>Contact</h3>
+        <p><a href="mailto:agapebreakfast@gmail.com">agapebreakfast@gmail.com</a></p>
+        <p><a href="tel:3193825121">319-382-5121</a></p>
+        <p>Old Brick, 26 E Market Street<br />Iowa City, IA</p>
+      </div>
+      <div class="footer-links">
+        <h3>Connect</h3>
+        <ul>
+          <li><a href="#" aria-label="Agape Cafe on Facebook (coming soon)">Facebook</a></li>
+          <li><a href="#" aria-label="Agape Cafe on Instagram (coming soon)">Instagram</a></li>
+          <li><a href="/volunteer">Volunteer</a></li>
+          <li><a href="/donate">Donate</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; {new Date().getFullYear()} Agape Cafe - Iowa City, IA</p>
+    </div>
+  </footer>
+
+  <style>
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 1rem;
+      background: var(--color-brown);
+      color: var(--color-warm-white);
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      z-index: 9999;
+      font-weight: 700;
+    }
+    .skip-link:focus { top: 0.5rem; }
+
+    .ticker-bar {
+      background: var(--color-gold);
+      color: var(--color-brown);
+      overflow: hidden;
+      white-space: nowrap;
+      font-size: 0.875rem;
+      font-weight: 700;
+      padding: 0.4rem 0;
+    }
+    .ticker-track { overflow: hidden; }
+    .ticker-content {
+      display: inline-block;
+      animation: ticker-scroll 30s linear infinite;
+    }
+    .ticker-item { margin: 0 0.5rem; }
+    @keyframes ticker-scroll {
+      0% { transform: translateX(100vw); }
+      100% { transform: translateX(-100%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ticker-content { animation: none; white-space: normal; display: block; padding: 0.25rem 1rem; }
+      .ticker-bar { overflow: visible; white-space: normal; }
+    }
+
+    .site-header {
+      background: var(--color-warm-white);
+      border-bottom: 2px solid var(--color-gold);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 0.75rem;
+      padding-bottom: 0.75rem;
+      gap: 1rem;
+    }
+    .nav-logo img { width: 60px; height: 60px; object-fit: contain; }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    nav a {
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--color-brown);
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      padding: 0.25rem 0;
+      border-bottom: 2px solid transparent;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    nav a:hover { border-color: var(--color-gold); color: var(--color-brown); }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.5rem;
+    }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--color-brown); border-radius: 2px; transition: transform 0.2s; }
+    @media (max-width: 700px) {
+      .hamburger { display: flex; }
+      #nav-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0; right: 0;
+        background: var(--color-warm-white);
+        border-bottom: 2px solid var(--color-gold);
+        padding: 1rem;
+      }
+      #nav-menu.open { display: block; }
+      #nav-menu ul { flex-direction: column; gap: 0.75rem; }
+    }
+
+    .site-footer {
+      background: var(--color-brown);
+      color: var(--color-warm-white);
+      margin-top: 4rem;
+      padding: 3rem 0 0;
+    }
+    .footer-inner {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      padding-bottom: 2rem;
+    }
+    .site-footer h3 { color: var(--color-gold); font-size: 1rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.75rem; }
+    .site-footer a { color: var(--color-warm-white); }
+    .site-footer a:hover { color: var(--color-gold); }
+    .footer-links ul { list-style: none; }
+    .footer-links li + li { margin-top: 0.4rem; }
+    .tagline { font-style: italic; color: var(--color-gold); margin-top: 0.5rem; font-size: 0.9rem; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.15); text-align: center; padding: 1rem; font-size: 0.85rem; color: rgba(255,255,255,0.6); }
+  </style>
+
+  <script>
+    const btn = document.getElementById('hamburger');
+    const menu = document.getElementById('nav-menu');
+    btn?.addEventListener('click', () => {
+      const open = menu?.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(open));
+    });
+  </script>
+</body>
+</html>

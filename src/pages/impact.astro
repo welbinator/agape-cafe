@@ -1,0 +1,164 @@
+---
+import Base from '../layouts/Base.astro';
+
+const partners = [
+  "HACAP",
+  "Table to Table",
+  "Food Access Network",
+  "Cafe de Sol",
+  "North Dodge HyVee",
+  "Old Brick",
+  "U of I College of Nursing",
+  "Johnson County Public Health",
+];
+
+const funders = [
+  "100+ Men/Women Who Care Hawkeye Chapter",
+  "Southeast Iowa Women's",
+  "St. Mary's of the Visitation Iowa City",
+  "St. Andrews Presbyterian Iowa City",
+  "First Presbyterian Iowa City",
+  "City of Iowa City",
+  "Community Foundation of Johnson County",
+];
+---
+<Base title="Impact &amp; Partners" description="Agape Cafe's community partners, funders, and annual impact in Iowa City.">
+
+  <section class="page-hero">
+    <div class="container">
+      <h1>Built by Community, Sustained by Partners</h1>
+      <p class="lead">Agape Cafe is made possible by a network of organizations, congregations, and neighbors who believe in dignity at the table.</p>
+    </div>
+  </section>
+
+  <!-- Partners -->
+  <section class="partners-section">
+    <div class="container">
+      <h2 class="section-title">Our Partners</h2>
+      <ul class="partners-grid" aria-label="Agape Cafe community partners">
+        {partners.map(p => (
+          <li class="partner-item">{p}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Funders -->
+  <section class="funders-section">
+    <div class="container">
+      <h2 class="section-title">Our Funders</h2>
+      <p class="funders-intro">We are grateful for the financial support of these individuals and organizations.</p>
+      <ul class="funders-list" aria-label="Agape Cafe funders">
+        {funders.map(f => (
+          <li class="funder-item">{f}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Video Placeholders -->
+  <section class="video-section">
+    <div class="container">
+      <h2 class="section-title">Agape in Action</h2>
+      <div class="videos-grid">
+        <div class="video-placeholder" role="img" aria-label="Video: Restaurant Style Service (coming soon)">
+          <div class="video-play" aria-hidden="true">&#9654;</div>
+          <p>Restaurant Style Service</p>
+        </div>
+        <div class="video-placeholder" role="img" aria-label="Video: Dignity and Respect (coming soon)">
+          <div class="video-play" aria-hidden="true">&#9654;</div>
+          <p>Dignity &amp; Respect</p>
+        </div>
+        <div class="video-placeholder" role="img" aria-label="Video: Community Connection (coming soon)">
+          <div class="video-play" aria-hidden="true">&#9654;</div>
+          <p>Community Connection</p>
+        </div>
+      </div>
+      <!-- NOTE: Replace placeholder divs above with actual video embeds when URLs are available -->
+    </div>
+  </section>
+
+  <!-- Year-End Report Placeholder -->
+  <section class="year-end-section" aria-label="Year-End Report">
+    <div class="container">
+      <!-- PLACEHOLDER: replace with ~500 word year-end report content -->
+      <div class="year-end-placeholder">
+        <div class="year-end-badge" aria-hidden="true">&#128196;</div>
+        <h2>Year-End Report</h2>
+        <p class="year-end-label">Coming Soon</p>
+        <p>Our annual report highlighting the impact Agape Cafe had in the Iowa City community - guests served, volunteer hours contributed, and partnerships deepened - will be available here soon.</p>
+        <p><em>[ Full year-end report content (~500 words) to be added here ]</em></p>
+      </div>
+    </div>
+  </section>
+
+</Base>
+
+<style>
+  .page-hero { background: linear-gradient(135deg, var(--color-bg) 60%, #e8dfd4); padding: 4rem 0; border-bottom: 2px solid var(--color-sage); }
+  .page-hero h1 { font-size: clamp(1.75rem, 4vw, 2.75rem); margin-bottom: 1rem; }
+  .lead { font-size: 1.15rem; color: #4a3028; max-width: 650px; }
+  .partners-section { background: var(--color-warm-white); }
+  .partners-grid { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; margin-top: 2rem; }
+  .partner-item {
+    background: var(--color-bg);
+    border-radius: 6px;
+    padding: 1.25rem 1rem;
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.95rem;
+    border: 1px solid rgba(92,61,46,0.1);
+    color: var(--color-brown);
+    border-left: 4px solid var(--color-sage);
+  }
+  .funders-section { background: var(--color-bg); }
+  .funders-intro { color: #4a3028; margin-bottom: 1.5rem; }
+  .funders-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.75rem; }
+  .funder-item {
+    background: var(--color-warm-white);
+    padding: 1rem 1.25rem;
+    border-radius: 6px;
+    border-left: 4px solid var(--color-gold);
+    font-size: 0.95rem;
+    color: var(--color-text);
+  }
+  .video-section { background: var(--color-warm-white); }
+  .videos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+  .video-placeholder {
+    background: #d8d0c8;
+    border-radius: 8px;
+    aspect-ratio: 16/9;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    color: #5a4a3a;
+    font-weight: 700;
+    font-size: 0.95rem;
+    border: 2px dashed rgba(92,61,46,0.3);
+  }
+  .video-play { font-size: 2.5rem; opacity: 0.5; }
+  .year-end-section { background: var(--color-brown); color: var(--color-warm-white); min-height: 60vh; display: flex; align-items: center; }
+  .year-end-placeholder {
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 3rem 0;
+  }
+  .year-end-badge { font-size: 3rem; margin-bottom: 1rem; }
+  .year-end-placeholder h2 { color: var(--color-gold); font-size: 2rem; margin-bottom: 0.5rem; }
+  .year-end-label {
+    display: inline-block;
+    background: var(--color-gold);
+    color: var(--color-brown);
+    font-weight: 700;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 0.3rem 1rem;
+    border-radius: 20px;
+    margin-bottom: 1.5rem;
+  }
+  .year-end-placeholder p { color: rgba(255,253,248,0.8); margin-bottom: 1rem; line-height: 1.7; }
+</style>

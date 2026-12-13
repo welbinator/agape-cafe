@@ -1,0 +1,93 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Volunteer" description="Volunteer with Agape Cafe in Iowa City - help serve free breakfast every Wednesday morning.">
+
+  <section class="page-hero">
+    <div class="container">
+      <h1>Three hours can change a morning</h1>
+      <p class="lead">Agape Cafe thrives because volunteers show up each week to cook, serve, clean, and connect.</p>
+    </div>
+  </section>
+
+  <section class="volunteer-roles">
+    <div class="container">
+      <h2 class="section-title">Ways to Help</h2>
+      <p class="roles-intro">No experience required. Just bring a willing heart and a few hours on a Wednesday morning.</p>
+      <ul class="roles-grid" aria-label="Volunteer opportunities">
+        <li class="role-item">
+          <span class="role-icon" aria-hidden="true">&#128256;</span>
+          <strong>Kitchen Prep</strong>
+          <span>Chop, prep, and get the kitchen ready before service begins.</span>
+        </li>
+        <li class="role-item">
+          <span class="role-icon" aria-hidden="true">&#128293;</span>
+          <strong>Cooking</strong>
+          <span>Help prepare hot breakfast for dozens of guests.</span>
+        </li>
+        <li class="role-item">
+          <span class="role-icon" aria-hidden="true">&#129485;</span>
+          <strong>Waitstaff</strong>
+          <span>Serve guests with warmth and dignity at the table.</span>
+        </li>
+        <li class="role-item">
+          <span class="role-icon" aria-hidden="true">&#128688;</span>
+          <strong>Dishwashing</strong>
+          <span>Keep the kitchen moving by washing as we go.</span>
+        </li>
+        <li class="role-item">
+          <span class="role-icon" aria-hidden="true">&#127968;</span>
+          <strong>Setup</strong>
+          <span>Arrange tables, chairs, and supplies before doors open.</span>
+        </li>
+        <li class="role-item">
+          <span class="role-icon" aria-hidden="true">&#10024;</span>
+          <strong>Cleanup</strong>
+          <span>Help restore the space after breakfast wraps up.</span>
+        </li>
+      </ul>
+      <div class="signup-cta">
+        <a href="https://www.signupgenius.com/findasignupresult?endpoint=https%3A%2F%2Fsugapi.signupgenius.com%2Fv1%2Fsearch%2FfindSignUp&formValue=agapebreakfast%40gmail.com&utm_medium=referral&utm_source=idealist" class="btn btn-primary" target="_blank" rel="noopener noreferrer" aria-label="Sign up to volunteer with Agape Cafe (opens SignUpGenius)">Volunteer With Agape</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="training-section">
+    <div class="container">
+      <h2 class="section-title">Required Training</h2>
+      <p>All volunteers complete two short trainings before their first shift. Both are free and available online.</p>
+      <div class="training-cards">
+        <div class="training-card">
+          <h3>Civil Rights Training</h3>
+          <p>Required for all Agape Cafe volunteers. Covers guest rights and nondiscrimination standards under TEFAP.</p>
+          <a href="https://www.hacap.org/application/files/2817/6765/3640/FY_2026_Civil_Rights_Training_TEFAP.pdf" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">View Training (PDF)</a>
+        </div>
+        <div class="training-card">
+          <h3>HACAP Food Safety Training</h3>
+          <p>Basic food safety overview provided through HACAP. Completed online at your own pace.</p>
+          <a href="https://www.hacap.org/partners" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Visit HACAP Partners</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</Base>
+
+<style>
+  .page-hero { background: linear-gradient(135deg, var(--color-bg) 60%, #e8dfd4); padding: 4rem 0; border-bottom: 2px solid var(--color-sage); }
+  .page-hero h1 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 1rem; }
+  .lead { font-size: 1.2rem; color: #4a3028; max-width: 600px; }
+  .roles-intro { margin-bottom: 2rem; color: #4a3028; font-size: 1.05rem; }
+  .roles-grid { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; margin-bottom: 2.5rem; }
+  .role-item { background: var(--color-warm-white); border-radius: 8px; padding: 1.5rem; display: flex; flex-direction: column; gap: 0.4rem; border-left: 4px solid var(--color-sage); }
+  .role-icon { font-size: 1.75rem; }
+  .role-item strong { font-family: var(--font-heading); color: var(--color-brown); font-size: 1.05rem; }
+  .role-item span { font-size: 0.95rem; color: #4a3028; }
+  .signup-cta { text-align: center; margin-top: 1rem; }
+  .training-section { background: var(--color-warm-white); }
+  .training-section p { margin-bottom: 2rem; color: #4a3028; }
+  .training-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+  .training-card { background: var(--color-bg); border-radius: 8px; padding: 2rem; border: 1px solid rgba(92,61,46,0.1); }
+  .training-card h3 { margin-bottom: 0.75rem; font-size: 1.15rem; }
+  .training-card p { margin-bottom: 1.5rem; font-size: 0.95rem; color: #4a3028; }
+</style>

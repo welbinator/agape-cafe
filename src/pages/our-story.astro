@@ -1,0 +1,143 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Our Story" description="Agape Cafe has served free breakfast in Iowa City since 1993. Learn about our history and community.">
+
+  <section class="page-hero">
+    <div class="container">
+      <h1>Thirty Years at the Table</h1>
+      <p class="lead">Since 1993, Agape Cafe has opened its doors every Wednesday morning to anyone who is hungry - no questions asked, no registration required.</p>
+    </div>
+  </section>
+
+  <!-- Origin Story -->
+  <section class="story-section">
+    <div class="container story-inner">
+      <!-- TODO: replace with actual photo -->
+      <div class="story-photo placeholder-photo" aria-label="Photo of Agape Cafe guests and volunteers (placeholder)">
+        <span>Photo Coming Soon</span>
+      </div>
+      <div class="story-text">
+        <h2>How It Began</h2>
+        <!-- PLACEHOLDER: client to provide origin story copy ~200-300 words -->
+        <p>Agape Cafe was founded in 1993 with a simple belief: that every person deserves to start their morning with a warm meal and a welcoming community. What began as a small gathering at Old Brick has grown into a beloved Iowa City tradition.</p>
+        <p><em>[ Client to provide full origin story here ]</em></p>
+        <p>The name "Agape" comes from the Greek word for unconditional love - and that spirit guides every breakfast we serve.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stories -->
+  <section class="stories-section">
+    <div class="container">
+      <h2 class="section-title">Voices from the Table</h2>
+      <div class="story-cards">
+        <div class="story-card">
+          <div class="story-type">Volunteer Story</div>
+          <!-- TODO: replace with actual photo -->
+          <div class="story-portrait placeholder-portrait" aria-hidden="true"><span>Photo</span></div>
+          <blockquote>
+            <!-- PLACEHOLDER: client to provide volunteer quote/story -->
+            <p>"[ Volunteer story and quote to be provided by client ]"</p>
+          </blockquote>
+          <cite>Volunteer Name, Years with Agape</cite>
+        </div>
+        <div class="story-card">
+          <div class="story-type">Guest Story</div>
+          <div class="story-portrait placeholder-portrait" aria-hidden="true"><span>Photo</span></div>
+          <blockquote>
+            <!-- PLACEHOLDER: client to provide guest quote/story -->
+            <p>"[ Guest story and quote to be provided by client ]"</p>
+          </blockquote>
+          <cite>Guest Name</cite>
+        </div>
+        <div class="story-card">
+          <div class="story-type">Partner Story</div>
+          <div class="story-portrait placeholder-portrait" aria-hidden="true"><span>Photo</span></div>
+          <blockquote>
+            <!-- PLACEHOLDER: client to provide partner quote/story -->
+            <p>"[ Partner story and quote to be provided by client ]"</p>
+          </blockquote>
+          <cite>Partner Name, Organization</cite>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact-section">
+    <div class="container contact-inner">
+      <h2 class="section-title">Get in Touch</h2>
+      <div class="contact-details">
+        <div class="contact-item">
+          <strong>Email</strong>
+          <a href="mailto:agapebreakfast@gmail.com">agapebreakfast@gmail.com</a>
+        </div>
+        <div class="contact-item">
+          <strong>Phone</strong>
+          <a href="tel:3193825121">319-382-5121</a>
+        </div>
+        <div class="contact-item">
+          <strong>Location</strong>
+          <span>Old Brick, 26 E Market Street<br />Iowa City, IA</span>
+        </div>
+        <div class="contact-item">
+          <strong>Social</strong>
+          <span>
+            <a href="#" aria-label="Agape Cafe on Facebook (coming soon)">Facebook</a> &middot;
+            <a href="#" aria-label="Agape Cafe on Instagram (coming soon)">Instagram</a>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</Base>
+
+<style>
+  .page-hero { background: linear-gradient(135deg, var(--color-bg) 60%, #e8dfd4); padding: 4rem 0; border-bottom: 2px solid var(--color-sage); }
+  .page-hero h1 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 1rem; }
+  .lead { font-size: 1.15rem; color: #4a3028; max-width: 650px; }
+  .story-section { background: var(--color-warm-white); }
+  .story-inner { display: flex; gap: 3rem; align-items: flex-start; flex-wrap: wrap; }
+  .story-photo { flex: 0 0 auto; }
+  .placeholder-photo {
+    width: clamp(240px, 35vw, 380px);
+    height: 280px;
+    background: linear-gradient(135deg, #d4c0b0, #e8dfd4);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #7a5244;
+    font-style: italic;
+    font-size: 0.9rem;
+    border: 2px dashed rgba(92,61,46,0.2);
+  }
+  .story-text { flex: 1 1 300px; }
+  .story-text h2 { margin-bottom: 1rem; }
+  .story-text p + p { margin-top: 1rem; color: #4a3028; }
+  .stories-section { background: var(--color-bg); }
+  .story-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+  .story-card { background: var(--color-warm-white); border-radius: 8px; padding: 2rem; border: 1px solid rgba(92,61,46,0.1); }
+  .story-type { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-sage); margin-bottom: 1rem; }
+  .placeholder-portrait {
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #d4c0b0, #e8dfd4);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem; color: #7a5244;
+    margin-bottom: 1rem;
+    border: 2px dashed rgba(92,61,46,0.2);
+  }
+  blockquote { margin-bottom: 0.75rem; }
+  blockquote p { font-style: italic; color: #4a3028; }
+  cite { font-size: 0.85rem; color: var(--color-brown); font-weight: 700; }
+  .contact-section { background: var(--color-brown); color: var(--color-warm-white); }
+  .contact-section .section-title { color: var(--color-gold); }
+  .contact-details { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+  .contact-item { display: flex; flex-direction: column; gap: 0.35rem; }
+  .contact-item strong { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-gold); }
+  .contact-item a, .contact-item span { color: var(--color-warm-white); text-decoration: none; }
+  .contact-item a:hover { color: var(--color-gold); }
+</style>

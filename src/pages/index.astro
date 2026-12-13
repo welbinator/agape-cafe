@@ -1,0 +1,87 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Home" description="Agape Cafe serves free breakfast with dignity every Wednesday morning in Iowa City since 1993.">
+
+  <!-- HERO -->
+  <section class="hero" aria-label="Hero">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <h1>Breakfast served with dignity</h1>
+        <p class="hero-sub">Every Wednesday morning in Iowa City since 1993.</p>
+        <div class="hero-ctas">
+          <a href="/volunteer" class="btn btn-primary">Volunteer With Agape</a>
+          <a href="/donate" class="btn btn-secondary">Support a Breakfast</a>
+        </div>
+      </div>
+      <div class="hero-logo" aria-hidden="true">
+        <img src="/images/logo.png" alt="Agape Cafe" width="320" height="320" />
+      </div>
+    </div>
+  </section>
+
+  <!-- WEDNESDAY INFO -->
+  <section class="wednesday-section" aria-label="Wednesday breakfast information">
+    <div class="container wednesday-inner">
+      <div class="wednesday-icon" aria-hidden="true">&#9749;</div>
+      <h2 class="section-title">Join Us Every Wednesday</h2>
+      <div class="wednesday-details">
+        <div class="detail-item">
+          <span class="detail-label">Location</span>
+          <span>Old Brick, 26 E Market Street, Iowa City</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Time</span>
+          <span>7:30 AM - 9:00 AM</span>
+        </div>
+      </div>
+      <p class="wednesday-welcome">Everyone is welcome. Breakfast is always free of charge. No registration required.</p>
+    </div>
+  </section>
+
+  <!-- PREVIEW CARDS -->
+  <section class="preview-cards" aria-label="Get involved">
+    <div class="container">
+      <div class="cards-grid">
+        <div class="preview-card volunteer-card">
+          <div class="card-icon" aria-hidden="true">&#128101;</div>
+          <h2>Volunteer</h2>
+          <p>Three hours can change a morning. Agape Cafe runs on the generosity of local volunteers who cook, serve, and connect every week.</p>
+          <a href="/volunteer" class="btn btn-primary">Get Involved</a>
+        </div>
+        <div class="preview-card donate-card">
+          <div class="card-icon" aria-hidden="true">&#10084;</div>
+          <h2>Donate</h2>
+          <p>Breakfast is free because neighbors show up. Your gift - no matter the size - helps put food on the table every Wednesday morning.</p>
+          <a href="/donate" class="btn btn-gold">Make a Gift</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</Base>
+
+<style>
+  .hero { background: var(--color-bg); padding: 4rem 0; border-bottom: 1px solid rgba(92,61,46,0.12); }
+  .hero-inner { display: flex; align-items: center; gap: 3rem; flex-wrap: wrap; }
+  .hero-text { flex: 1 1 320px; }
+  .hero h1 { font-size: clamp(2.25rem, 5vw, 3.5rem); margin-bottom: 1rem; }
+  .hero-sub { font-size: 1.25rem; color: #7a5244; margin-bottom: 2rem; font-weight: 300; }
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .hero-logo { flex: 0 0 auto; }
+  .hero-logo img { width: clamp(180px, 30vw, 320px); height: auto; opacity: 0.9; }
+  .wednesday-section { background: var(--color-brown); color: var(--color-warm-white); text-align: center; }
+  .wednesday-inner { max-width: 700px; margin: 0 auto; }
+  .wednesday-icon { font-size: 2.5rem; margin-bottom: 0.75rem; }
+  .wednesday-section .section-title { color: var(--color-gold); }
+  .wednesday-details { display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; margin: 1.5rem 0; }
+  .detail-item { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; }
+  .detail-label { font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-gold); }
+  .wednesday-welcome { font-size: 1.1rem; font-style: italic; color: rgba(255,253,248,0.85); }
+  .preview-cards { background: var(--color-warm-white); }
+  .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+  .preview-card { background: var(--color-bg); border-radius: 8px; padding: 2.5rem 2rem; text-align: center; border: 1px solid rgba(92,61,46,0.1); box-shadow: 0 2px 12px rgba(92,61,46,0.07); }
+  .card-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+  .preview-card h2 { margin-bottom: 0.75rem; }
+  .preview-card p { margin-bottom: 1.5rem; color: #4a3028; }
+</style>
