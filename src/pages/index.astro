@@ -44,20 +44,6 @@ const funders = [
     </div>
   </section>
 
-  <!-- ══════════════════════════════════════════════
-       MARQUEE — scrolling hours/location band
-       ════════════════════════════════════════════ -->
-  <div class="marquee-band" aria-label="Hours and location">
-    <div class="marquee-track">
-      <span class="marquee-content" aria-hidden="true">
-        EVERY WEDNESDAY &nbsp;&#11089;&nbsp; 7:30 &ndash; 9:00 AM &nbsp;&#11089;&nbsp; OLD BRICK &nbsp;&#11089;&nbsp; 26 E MARKET ST, IOWA CITY &nbsp;&#11089;&nbsp; FREE BREAKFAST &nbsp;&#11089;&nbsp; EVERYONE WELCOME &nbsp;&#11089;&nbsp; NO REGISTRATION REQUIRED &nbsp;&#11089;&nbsp; SERVING SINCE 1993 &nbsp;&#11089;&nbsp;
-      </span>
-      <span class="marquee-content" aria-hidden="true">
-        EVERY WEDNESDAY &nbsp;&#11089;&nbsp; 7:30 &ndash; 9:00 AM &nbsp;&#11089;&nbsp; OLD BRICK &nbsp;&#11089;&nbsp; 26 E MARKET ST, IOWA CITY &nbsp;&#11089;&nbsp; FREE BREAKFAST &nbsp;&#11089;&nbsp; EVERYONE WELCOME &nbsp;&#11089;&nbsp; NO REGISTRATION REQUIRED &nbsp;&#11089;&nbsp; SERVING SINCE 1993 &nbsp;&#11089;&nbsp;
-      </span>
-    </div>
-  </div>
-  <p class="sr-only">Open every Wednesday, 7:30 to 9:00 AM at Old Brick, 26 E Market Street, Iowa City. Free breakfast. Everyone welcome.</p>
 
   <!-- ══════════════════════════════════════════════
        ABOUT / INTRO
@@ -294,7 +280,7 @@ const funders = [
   .hero-content {
     position: relative; z-index: 2;
     max-width: 900px; padding: 0 2rem;
-    padding-top: var(--nav-h);
+    padding-top: var(--bar-total);
     color: #fff;
   }
   .hero-eyebrow {
@@ -316,33 +302,6 @@ const funders = [
   .hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
   .hero-wave { position: absolute; bottom: -1px; left: 0; right: 0; z-index: 3; line-height: 0; }
   .hero-wave svg { width: 100%; height: 90px; }
-
-  /* ══════════════════════════════════════════════
-     MARQUEE
-     ════════════════════════════════════════════ */
-  .marquee-band {
-    background: var(--color-brown); overflow: hidden;
-    padding: 0.9rem 0; border-top: 3px solid var(--color-gold);
-  }
-  .marquee-track { display: flex; white-space: nowrap; }
-  .marquee-content {
-    display: inline-block; white-space: nowrap; flex-shrink: 0;
-    font-family: var(--font-body); font-weight: 700;
-    font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase;
-    color: var(--color-gold);
-    animation: marquee 35s linear infinite;
-    padding-right: 0;
-  }
-  @keyframes marquee {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-100%); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .marquee-content { animation: none; }
-    .marquee-track { flex-wrap: wrap; justify-content: center; padding: 0.25rem 1rem; }
-    .marquee-content:last-child { display: none; }
-  }
-  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
 
   /* ══════════════════════════════════════════════
      ABOUT

@@ -24,6 +24,8 @@ const { title = 'Agape Cafe', description = 'Free breakfast served with dignity 
       --font-heading: 'Playfair Display', Georgia, serif;
       --font-body: 'Lato', system-ui, sans-serif;
       --nav-h: 72px;
+      --marquee-h: 34px;
+      --bar-total: calc(var(--marquee-h) + var(--nav-h));
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -70,6 +72,18 @@ const { title = 'Agape Cafe', description = 'Free breakfast served with dignity 
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Marquee bar above nav -->
+  <div class="marquee-band" aria-label="Hours and location">
+    <div class="marquee-track">
+      <span class="marquee-content" aria-hidden="true">
+        EVERY WEDNESDAY &nbsp;&#11089;&nbsp; 7:30 &ndash; 9:00 AM &nbsp;&#11089;&nbsp; OLD BRICK &nbsp;&#11089;&nbsp; 26 E MARKET ST, IOWA CITY &nbsp;&#11089;&nbsp; FREE BREAKFAST &nbsp;&#11089;&nbsp; EVERYONE WELCOME &nbsp;&#11089;&nbsp; NO REGISTRATION REQUIRED &nbsp;&#11089;&nbsp; SERVING SINCE 1993 &nbsp;&#11089;&nbsp;
+      </span>
+      <span class="marquee-content" aria-hidden="true">
+        EVERY WEDNESDAY &nbsp;&#11089;&nbsp; 7:30 &ndash; 9:00 AM &nbsp;&#11089;&nbsp; OLD BRICK &nbsp;&#11089;&nbsp; 26 E MARKET ST, IOWA CITY &nbsp;&#11089;&nbsp; FREE BREAKFAST &nbsp;&#11089;&nbsp; EVERYONE WELCOME &nbsp;&#11089;&nbsp; NO REGISTRATION REQUIRED &nbsp;&#11089;&nbsp; SERVING SINCE 1993 &nbsp;&#11089;&nbsp;
+      </span>
+    </div>
+  </div>
 
   <!-- Nav -->
   <header class="site-header" id="site-header">
@@ -135,9 +149,33 @@ const { title = 'Agape Cafe', description = 'Free breakfast served with dignity 
     }
     .skip-link:focus { top: 0.5rem; }
 
+    /* ── MARQUEE ── */
+    .marquee-band {
+      background: var(--color-brown); overflow: hidden;
+      padding: 0.6rem 0; border-bottom: 2px solid var(--color-gold);
+      position: fixed; top: 0; left: 0; right: 0; z-index: 201;
+    }
+    .marquee-track { display: flex; white-space: nowrap; }
+    .marquee-content {
+      display: inline-block; white-space: nowrap; flex-shrink: 0;
+      font-family: var(--font-body); font-weight: 700;
+      font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--color-gold);
+      animation: marquee 35s linear infinite;
+    }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-content { animation: none; }
+      .marquee-track { flex-wrap: wrap; justify-content: center; padding: 0.25rem 1rem; }
+      .marquee-content:last-child { display: none; }
+    }
+
     /* ── NAV ── */
     .site-header {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      position: fixed; top: 34px; left: 0; right: 0; z-index: 200;
       height: var(--nav-h);
       background: transparent;
       transition: background 0.3s, box-shadow 0.3s;
